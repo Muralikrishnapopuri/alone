@@ -1,0 +1,478 @@
+================================================================================
+ANIMATED LANDING PAGE — FULL PROMPT FOR AI CODE GENERATION
+================================================================================
+WEBSITE CONTENT: Loneliness & Solitude Emotional Landing Page
+TWO SECTIONS | DARK THEME | GSAP + THREE.JS ANIMATIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+OVERVIEW
+--------------------------------------------------------------------------------
+Build a fully animated, two-section emotional landing page using HTML, CSS,
+JavaScript, GSAP (GreenSock), and Three.js. The page is built around the theme
+of loneliness transforming into solitude and inner peace. Every element must
+animate professionally — no placeholder animations, no fake transitions, no
+lazy CSS `animation: fadeIn 1s ease`. Everything must feel like it was built
+by a senior creative developer at a studio.
+
+Do not use any CSS framework like Tailwind or Bootstrap. Write pure, clean,
+intentional CSS. Use Google Fonts. Load GSAP via CDN (include ScrollTrigger,
+TextPlugin, SplitText if available, or use a manual character split approach).
+Load Three.js via CDN.
+
+================================================================================
+SECTION 1: "THE WEIGHT OF LONELINESS"
+================================================================================
+
+--------------------------------------------------------------------------------
+VISUAL DESIGN & LAYOUT (NO ANIMATIONS YET — DESCRIBE STATIC LOOKS FIRST)
+--------------------------------------------------------------------------------
+
+BACKGROUND:
+- Deep dark gradient background for the entire section.
+  Use: radial-gradient(ellipse at 20% 50%, #0a0a1a 0%, #050510 60%, #000008 100%)
+  Layered with a subtle dark purple/navy tint.
+- Absolute positioned glow blobs behind content:
+    • One large dark indigo oval glow, top-left quadrant, very low opacity (~0.3)
+    • One deep violet circular glow, bottom-right, low opacity (~0.2)
+  These are pure CSS ::before/::after pseudo elements or div elements with
+  border-radius 50%, filter: blur(120px), pointer-events: none.
+
+THEME TOGGLE (TOP RIGHT):
+- Small, minimal pill-shaped toggle button, top-right corner, fixed or absolute.
+- Dark mode: bg #0d0d1f, text #e8e8ff, icon = moon
+- Light mode: bg #f0f0ff, text #111130, icon = sun
+- Toggling smoothly transitions ALL colors site-wide using CSS custom properties
+  (--bg-primary, --text-primary, --card-bg, --accent, etc.) with
+  `transition: background 0.6s ease, color 0.6s ease` on :root.
+- Button style: border 1px solid rgba(255,255,255,0.15), border-radius 999px,
+  padding 8px 16px, font-size 13px, backdrop-filter: blur(10px).
+
+MAIN TITLE (CENTER, SLIGHTLY LEFT-OF-CENTER OR FULL WIDTH TOP):
+- Font: "Playfair Display" or "Cormorant Garamond" — large, 72px–96px,
+  font-weight 700, line-height 1.1.
+- Text: "Sometimes, the Loudest Cry Is Complete Silence."
+- The title is a gradient text:
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 40%, #60a5fa 100%)
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+- The gradient should feel like twilight — purple → indigo → sky blue.
+- Place it center-top of the section, with generous padding-top (120px–160px).
+- Below it: a thin 1px horizontal line, color rgba(255,255,255,0.08), 60% width,
+  centered.
+
+SUBTITLE / DESCRIPTION (BELOW TITLE):
+- Font: "Inter" or "DM Sans", font-size 18px, font-weight 300,
+  color rgba(200, 200, 240, 0.7), max-width 560px, centered or left-aligned.
+- Text: "Loneliness is not simply being alone. It is the quiet ache of wanting
+  to be understood while standing in a crowd."
+- line-height: 1.8, letter-spacing: 0.02em.
+
+LEFT SIDE — QUOTE CARDS (FLOATING COLUMN):
+- Positioned absolute or in a CSS grid column, left side of the section,
+  vertically distributed from top-mid to bottom.
+- 7 quote cards total (use all 7 quotes from Section 1 quote collection).
+- Each card:
+    • Background: rgba(255, 255, 255, 0.03)
+    • Border: 1px solid rgba(255, 255, 255, 0.08)
+    • backdrop-filter: blur(20px) — glassy frosted effect
+    • border-radius: 16px
+    • padding: 16px 20px
+    • max-width: 260px
+    • font: "DM Sans" italic, 13px–14px
+    • color: rgba(210, 210, 255, 0.75)
+    • box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05)
+    • Each card has a tiny colored left-border accent: 3px, color varies between
+      #818cf8, #c084fc, #60a5fa (cycle through them).
+    • A tiny quote icon (") in top-left, color: rgba(192, 132, 252, 0.4), font-size 36px.
+- Cards are slightly staggered in their horizontal position (alternating left/right
+  by ±20px) to look natural, not rigid.
+
+RIGHT BOTTOM — LIVE MESSAGES / PEOPLE WIDGET:
+- Positioned absolute, bottom-right of section, like a mini chat/notification cluster.
+- This represents "people who feel the same" — inspired by live chat widgets.
+- Container: width ~300px, position absolute, bottom: 60px, right: 60px.
+- Header row: tiny green pulsing dot + "24 people here right now" in small text
+  (rgba(255,255,255,0.5), font-size 12px).
+- Below: 4–5 message bubbles, styled like incoming chat messages:
+    • Each bubble: background rgba(255,255,255,0.04), border 1px solid rgba(255,255,255,0.07),
+      border-radius 12px 12px 12px 4px, padding 10px 14px, max-width 220px,
+      font-size 12px, color rgba(200, 210, 255, 0.65), margin-bottom 8px.
+    • Each has a tiny avatar circle (2 letters, gradient bg) on the left.
+    • Message texts are drawn from the content — short emotional fragments:
+        "i didn't know silence could be so loud..."
+        "thought i was the only one"
+        "reading this at 2am, crying"
+        "finally something that gets it"
+        "the moon line broke me"
+    • One bubble shows a typing indicator (three animated dots): "someone is typing..."
+- Below the bubbles: a small "active users" bar — thin horizontal lines
+  representing 5–6 user avatars overlapping (stacked circles), with "+18 others"
+  text next to them.
+- All of this is non-functional (visual only) but must look completely real.
+
+CONTENT TEXT BLOCKS (CENTER OR RIGHT-CENTER):
+- 3 paragraphs of body content from Section 1 content block.
+- Font: "DM Sans", 16px, color rgba(180, 185, 220, 0.65), line-height 1.9,
+  max-width 600px.
+- Each paragraph separated by 24px margin.
+- Placed below the title/subtitle, slightly right of center.
+
+SECTION HEIGHT:
+- min-height: 100vh, overflow: hidden for absolute elements.
+
+================================================================================
+SECTION 2: "FINDING PEACE IN SOLITUDE"
+================================================================================
+
+--------------------------------------------------------------------------------
+VISUAL DESIGN & STATIC LAYOUT
+--------------------------------------------------------------------------------
+
+BACKGROUND:
+- Slightly different dark gradient from Section 1 to signal transition:
+  radial-gradient(ellipse at 80% 20%, #0a0f1a 0%, #040810 60%, #020408 100%)
+  Tinted more blue-black than purple-black of Section 1.
+- A large, very faint circular glow, center-right, deep teal (#0d9488 at 8% opacity),
+  filter: blur(180px).
+
+MAIN TITLE:
+- Font: same as Section 1 (Playfair Display), 64px–80px, gradient text:
+  background: linear-gradient(135deg, #34d399 0%, #60a5fa 50%, #a78bfa 100%)
+  Text: "Being Alone Can Become Your Greatest Strength."
+- Different gradient from Section 1 — greens and blues to signal hope/growth.
+
+SUBTITLE:
+- "Solitude is different from loneliness. Loneliness asks what is missing.
+  Solitude helps us discover what has always been within us."
+- Same font and size rules as Section 1 subtitle.
+
+MOTIVATIONAL CONTENT LAYOUT:
+- Use a "bento grid" layout (like Apple's feature grid) OR a GSAP-powered
+  card reveal layout.
+- 4 content bento cards arranged in an asymmetric grid (2 large + 2 small or
+  3+1 layout):
+    Card 1 (large): The "Healing" paragraph — with a glowing teal border
+    Card 2 (medium): "One day the pain that felt unbearable..." quote styled big
+    Card 3 (small): Quote "You discover yourself when the noise disappears."
+    Card 4 (large): "Every lonely chapter eventually becomes part of a larger story."
+- Each card:
+    • background: rgba(255,255,255,0.025)
+    • border: 1px solid rgba(255,255,255,0.06)
+    • border-radius: 24px
+    • padding: 32px
+    • backdrop-filter: blur(12px)
+    • Hover state: border-color shifts to rgba(52, 211, 153, 0.3) with glow
+
+QUOTE SPIRAL / TIMELINE (LEFT OR RIGHT COLUMN):
+- 8 quotes from Section 2 arranged in a vertical timeline style:
+  Each item: a small circle marker (3px dot) + quote text.
+  Connector: thin vertical dashed line between dots, color rgba(255,255,255,0.08).
+  Alternating left/right text for each quote.
+  Font: italic, 13px, rgba(180, 200, 220, 0.6).
+
+FINAL MESSAGE BLOCK:
+- Below the grid, a full-width centered block with the final message text.
+- Larger font (20px), color rgba(220, 220, 255, 0.8), max-width 700px, centered.
+- The final quote: "You may walk alone today, but every step forward is leading
+  you toward a brighter tomorrow." — displayed in the large gradient title style
+  but smaller (32px), centered.
+
+================================================================================
+THREE.JS BACKGROUND — SECTION 1
+================================================================================
+
+Create a Three.js canvas that renders behind Section 1 content (z-index: 0,
+position: absolute, top: 0, left: 0, width: 100%, height: 100%).
+
+The Three.js scene should render:
+- A particle field of ~1200–1800 small white/lavender particles
+  (color: 0x9999cc to 0xaaaaff) floating in 3D space.
+- Particles drift slowly (like floating dust in space or white smoke in the dark).
+  Use a subtle sin/cos wave motion on each particle per frame.
+- No random teleporting. Smooth, continuous organic floating motion.
+- Particle size: between 0.5 and 1.5 (randomized per particle).
+- Camera: PerspectiveCamera, positioned at z=5, slight rotation per frame
+  (rotationX += 0.0002, rotationY += 0.0003) to make the field feel alive.
+- Render with WebGLRenderer, alpha: true so the dark CSS bg shows through.
+- On mouse move: particles gently repel or attract toward the cursor in 3D space
+  (translate mouse XY to normalized device coords, apply a weak force).
+  Max repulsion radius: 150px. Force falloff: smooth.
+- On resize: handle resize event to update camera aspect and renderer size.
+
+================================================================================
+GSAP ANIMATIONS — SECTION 1 PAGE LOAD SEQUENCE
+================================================================================
+
+All animations play on page load (DOMContentLoaded or window.load).
+Use GSAP timeline (gsap.timeline()) with careful sequencing.
+
+Use `gsap.registerPlugin(ScrollTrigger)` at the top.
+
+SEQUENCE (in order, with rough timing):
+
+0.0s — Three.js particles fade in from opacity 0 over 1.5s (GSAP controls canvas
+        opacity, not Three.js internal).
+
+0.3s — Left quote cards: each card starts at x: -120, opacity: 0.
+        Stagger in from left to right, one by one, with:
+        x: 0, opacity: 1, duration: 0.8, ease: "power3.out"
+        stagger: 0.12s between each card.
+        Add a slight rotateZ: from -8deg to 0deg as they arrive.
+
+0.6s — Main title: Split the title into individual characters.
+        Each character starts at y: 80, opacity: 0, rotateX: 90.
+        Animate to y: 0, opacity: 1, rotateX: 0, stagger: 0.03s per char,
+        duration: 0.6s, ease: "back.out(1.2)".
+        After all chars land, start the gradient animation:
+        The gradient animates using CSS @keyframes or a GSAP tween on
+        background-position (background-size: 200% 200%, animate position
+        from 0% 50% to 100% 50% and back, duration 4s, repeat -1, yoyo true).
+
+1.2s — Subtitle fades in from y: 30, opacity: 0 to y: 0, opacity: 1,
+        duration: 0.8s, ease: "power2.out".
+
+1.5s — Divider line: scaleX from 0 to 1 (transform-origin: left), duration 0.6s.
+
+1.8s — Content paragraphs: stagger in from y: 40, opacity: 0, each paragraph
+        0.15s stagger, duration: 0.6s, ease: "power2.out".
+
+2.0s — Right bottom messages widget:
+        Container slides in from x: 80, opacity: 0 to x: 0, opacity: 1,
+        duration: 0.8s, ease: "power3.out".
+        Then each message bubble inside stagger in from y: 20, opacity: 0,
+        stagger: 0.1s, duration: 0.4s.
+        After all bubbles appear: typing indicator bubble pulses in and out
+        using GSAP (opacity: 0.4 to 1, repeat: -1, yoyo: true, duration: 0.6s).
+        The 3 dots inside the typing bubble bounce: y: -4, stagger: 0.15s,
+        repeat: -1, yoyo: true.
+
+2.5s — Active user avatars row in the widget: each small circle pops in with
+        gsap.from scale: 0, opacity: 0, stagger: 0.05s, ease: "back.out(2)".
+
+ONGOING ANIMATIONS (LOOP):
+- Quote cards: each card has a very subtle floating animation (y: ±8px,
+  duration: 3–5s, repeat: -1, yoyo: true, ease: "sine.inOut").
+  Each card has a different duration so they don't sync up.
+- Glassy quote cards: subtle shimmer — a ::after pseudo-element with a white
+  gradient swept left to right every 4–6s per card (CSS keyframes or GSAP).
+- The large background glow blobs slowly pulse: scale 1 to 1.15, opacity 0.2
+  to 0.35, duration: 6s, repeat: -1, yoyo: true.
+- Theme toggle button: subtle border glow pulses (box-shadow intensity),
+  duration: 2s, repeat: -1, yoyo: true.
+
+================================================================================
+GSAP ANIMATIONS — SECTION 2 (SCROLL TRIGGERED)
+================================================================================
+
+Use ScrollTrigger for all Section 2 animations.
+trigger: "#section2", start: "top 80%".
+
+- Main title: same character-by-character reveal as Section 1 but plays on scroll.
+- Bento cards: each card starts at y: 60, opacity: 0, scale: 0.95.
+  Stagger in: 0.15s, duration: 0.7s, ease: "power3.out".
+  On hover: scale to 1.02, border-color animate to accent color, duration 0.3s.
+- Quote timeline: each dot + quote line draws in from opacity: 0, x: ±30
+  (alternating) on scroll, stagger: 0.08s.
+- The vertical connector line: scaleY from 0 to 1 with ScrollTrigger scrub: 1
+  (tied to scroll position).
+- Final message: fades in with a slight blur-to-sharp effect using
+  filter: blur(8px) to blur(0px), duration: 1s, once it enters viewport.
+- Final quote: character split reveal, same as titles, with the green-to-blue
+  gradient animation after landing.
+
+================================================================================
+MOUSE PARALLAX (SECTION 1)
+================================================================================
+
+On mousemove over Section 1:
+- The left quote cards move at a slow parallax: x += (mouseX * 0.02), y += (mouseY * 0.01)
+  (each card at slightly different multipliers for depth illusion).
+- The background glow blobs track mouse at even slower rate (0.005 multiplier).
+- The main title has a very subtle x shift (mouseX * 0.005).
+- Use GSAP quickTo() for all parallax — smoothest possible interpolation.
+  const xTo = gsap.quickTo(element, "x", {duration: 0.6, ease: "power1.out"})
+
+================================================================================
+THEME TOGGLE BEHAVIOR
+================================================================================
+
+When the theme is switched to LIGHT MODE:
+- --bg-primary: #f0f0ff
+- --text-primary: #0f0f2e
+- --card-bg: rgba(10,10,40,0.05)
+- --card-border: rgba(0,0,0,0.08)
+- --glow-color: rgba(99, 102, 241, 0.15)
+- Title gradients stay the same (they look fine on light too)
+- Particle color in Three.js stays lavender (still readable on light bg)
+- Widget message bubbles: bg rgba(0,0,0,0.04), text #2a2a5a
+- Transition ALL properties smoothly using CSS custom properties with
+  transition: 0.6s ease on the html element.
+
+================================================================================
+TYPOGRAPHY SYSTEM
+================================================================================
+
+Load from Google Fonts:
+  Playfair Display: 400, 700
+  DM Sans: 300, 400, 500
+  DM Mono: 400 (for code-like small labels if needed)
+
+CSS Type Scale:
+  --size-xs:   12px
+  --size-sm:   14px
+  --size-base: 16px
+  --size-lg:   18px
+  --size-xl:   24px
+  --size-2xl:  32px
+  --size-3xl:  48px
+  --size-4xl:  72px
+  --size-5xl:  96px
+
+================================================================================
+COLOR SYSTEM (CSS CUSTOM PROPERTIES)
+================================================================================
+
+:root {
+  /* Dark mode (default) */
+  --bg-primary:     #050510;
+  --bg-secondary:   #0a0a1a;
+  --text-primary:   #e8e8ff;
+  --text-muted:     rgba(200, 200, 240, 0.6);
+  --accent-purple:  #c084fc;
+  --accent-indigo:  #818cf8;
+  --accent-blue:    #60a5fa;
+  --accent-teal:    #34d399;
+  --card-bg:        rgba(255, 255, 255, 0.03);
+  --card-border:    rgba(255, 255, 255, 0.07);
+  --glow-purple:    rgba(192, 132, 252, 0.15);
+  --glow-teal:      rgba(52, 211, 153, 0.1);
+  --user-dot:       #22c55e;
+}
+
+[data-theme="light"] {
+  --bg-primary:     #f0eff8;
+  --bg-secondary:   #e8e6f5;
+  --text-primary:   #0f0f2e;
+  --text-muted:     rgba(20, 20, 80, 0.55);
+  --card-bg:        rgba(255, 255, 255, 0.6);
+  --card-border:    rgba(0, 0, 0, 0.07);
+  --glow-purple:    rgba(129, 140, 248, 0.2);
+}
+
+================================================================================
+PERFORMANCE & CODE QUALITY RULES
+================================================================================
+
+1. requestAnimationFrame for Three.js render loop — never setInterval.
+2. All GSAP tweens use will-change: transform, opacity on animated elements.
+3. Use gsap.context() to scope all animations and avoid memory leaks.
+4. Three.js: dispose geometry and material when not needed. Add resize listener.
+5. Particles: use BufferGeometry with Float32Array positions — never individual
+   Mesh objects per particle.
+6. No animation should block or jank the main thread. No synchronous heavy work
+   in the render loop.
+7. CSS: use transform and opacity only for animations (GPU-composited).
+   Never animate width, height, margin, or top/left.
+8. All absolute positioned elements: pointer-events: none unless interactive.
+9. Reduced motion: @media (prefers-reduced-motion: reduce) — disable all GSAP
+   tweens and Three.js animation, show everything at final position immediately.
+10. Typing indicator and floating card animations: must feel effortless, subtle,
+    not cartoonish.
+
+================================================================================
+FILE STRUCTURE
+================================================================================
+
+Single HTML file with embedded CSS (in <style>) and JS (in <script>).
+CDN imports at top of <head>:
+  - Google Fonts (Playfair Display, DM Sans)
+  - GSAP: https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js
+  - GSAP ScrollTrigger: https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js
+  - Three.js: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+
+No React. No Vue. No Webpack. No build step. Pure HTML/CSS/JS.
+
+================================================================================
+SECTION 1 CONTENT (USE EXACTLY AS WRITTEN)
+================================================================================
+
+TITLE:     "Sometimes, the Loudest Cry Is Complete Silence."
+SUBTITLE:  "Loneliness is not simply being alone. It is the quiet ache of
+            wanting to be understood while standing in a crowd. It visits
+            everyone at different moments in life, reminding us that even the
+            strongest hearts carry hidden emotions."
+
+PARAGRAPHS:
+  P1: "There are days when the world feels distant, conversations feel empty,
+      and smiles become difficult to explain. Loneliness does not always come
+      from having no one around. Sometimes it comes from feeling unseen,
+      unheard, and misunderstood."
+  P2: "People hide loneliness behind busy schedules, laughter, endless
+      scrolling, and crowded rooms. Yet when the day ends and silence arrives,
+      thoughts become louder than words. Memories return, regrets surface, and
+      unanswered questions fill the empty spaces."
+  P3: "The truth is that loneliness is one of the few emotions shared by
+      almost everyone. It touches young and old, dreamers and achievers, the
+      outgoing and the quiet. It reminds us that the human heart naturally
+      seeks connection."
+
+QUOTES (for left side cards):
+  Q1: "Loneliness is the sound of a heart waiting to be understood."
+  Q2: "Some people smile because explaining their pain would take too long."
+  Q3: "Silence carries stories that words cannot tell."
+  Q4: "The moon shines alone, yet it lights the entire sky."
+  Q5: "Being forgotten hurts more than being alone."
+  Q6: "The deepest conversations often happen inside our own minds."
+  Q7: "Not every lonely soul is looking for company; some are looking for peace."
+
+EXTRA NOTE: "The hardest battles are often invisible. A person may look
+            perfectly fine while carrying a thousand unspoken thoughts.
+            Kindness matters because everyone is fighting something the
+            world cannot see."
+
+================================================================================
+SECTION 2 CONTENT (USE EXACTLY AS WRITTEN)
+================================================================================
+
+TITLE:     "Being Alone Can Become Your Greatest Strength."
+SUBTITLE:  "Solitude is different from loneliness. Loneliness asks what is
+            missing. Solitude helps us discover what has always been within us."
+
+PARAGRAPHS:
+  P1: "There comes a moment when we stop chasing people who choose to leave
+      and start appreciating the quiet moments that stay. Solitude teaches
+      patience, resilience, and self-love. It reminds us that our happiness
+      should not depend entirely on someone else's presence."
+  P2: "Some of life's greatest ideas, dreams, and personal growth happen
+      during moments of silence. Artists create, writers imagine, and ordinary
+      people rebuild themselves when they spend time understanding who they
+      truly are."
+  P3: "Healing does not happen overnight. It happens through small moments.
+      Watching the sunrise, reading a good book, taking a long walk, listening
+      to rain, forgiving yourself for old mistakes, and believing that tomorrow
+      can be better than today."
+  P4: "Every lonely chapter eventually becomes part of a larger story. One day,
+      the pain that felt unbearable becomes the lesson that made you stronger."
+
+QUOTES (for timeline):
+  Q1: "You discover yourself when the noise disappears."
+  Q2: "Peace begins where the need for approval ends."
+  Q3: "The strongest trees grow through the harshest storms."
+  Q4: "A lonely road often leads to beautiful destinations."
+  Q5: "Healing happens quietly."
+  Q6: "Learn to enjoy your own company, and you'll never truly be alone."
+  Q7: "The heart heals one silent moment at a time."
+  Q8: "Every sunrise is proof that darkness never lasts forever."
+
+FINAL MESSAGE: "Life is a journey of meetings and goodbyes, victories and
+               losses, noise and silence. If loneliness has found its way into
+               your story, remember that it is only one chapter. The people
+               you haven't met, the places you haven't seen, and the happiness
+               you haven't experienced are still waiting ahead."
+
+FINAL QUOTE:   "You may walk alone today, but every step forward is leading
+               you toward a brighter tomorrow."
+
+================================================================================
+END OF PROMPT
+================================================================================

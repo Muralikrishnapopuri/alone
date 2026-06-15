@@ -1,0 +1,397 @@
+/* ============================================================
+   SECTION 1 — THE WEIGHT OF LONELINESS
+   ============================================================ */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    #0a0a1a 0%,
+    var(--bg-primary) 60%,
+    #000008 100%
+  );
+  transition: background 0.6s ease;
+  padding-bottom: 80px;
+}
+
+:global([data-theme="light"]) .section {
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    var(--bg-secondary) 0%,
+    var(--bg-primary) 60%,
+    #e0dff0 100%
+  );
+}
+
+/* ---- Glow Blobs ---- */
+.glowBlob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(120px);
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.glowBlob1 {
+  width: 600px;
+  height: 400px;
+  background: rgba(60, 40, 120, 0.3);
+  top: -100px;
+  left: -100px;
+}
+
+.glowBlob2 {
+  width: 500px;
+  height: 500px;
+  background: rgba(90, 50, 140, 0.2);
+  bottom: -150px;
+  right: -100px;
+}
+
+/* ---- Content Grid ---- */
+.content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* ---- LEFT: Quote Cards ---- */
+.quoteCards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 140px;
+}
+
+.quoteCard {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 20px 20px 16px 24px;
+  max-width: 260px;
+  font-family: "DM Sans", sans-serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--quote-text);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: color 0.6s ease, background 0.6s ease, border-color 0.6s ease;
+}
+
+:global([data-theme="light"]) .quoteCard {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.quoteCard:nth-child(even) {
+  margin-left: 20px;
+}
+
+.quoteCard::before {
+  content: "\201C";
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-size: 36px;
+  color: var(--quote-icon);
+  font-style: normal;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Accent borders */
+.accent1 {
+  border-left: 3px solid var(--accent-indigo);
+}
+.accent2 {
+  border-left: 3px solid var(--accent-purple);
+}
+.accent3 {
+  border-left: 3px solid var(--accent-blue);
+}
+
+/* Shimmer */
+.quoteCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shimmer 5s infinite;
+  pointer-events: none;
+}
+
+.quoteCard:nth-child(2)::after { animation-delay: 1s; }
+.quoteCard:nth-child(3)::after { animation-delay: 2s; }
+.quoteCard:nth-child(4)::after { animation-delay: 0.5s; }
+.quoteCard:nth-child(5)::after { animation-delay: 1.5s; }
+.quoteCard:nth-child(6)::after { animation-delay: 2.5s; }
+.quoteCard:nth-child(7)::after { animation-delay: 3s; }
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* ---- CENTER: Title + Subtitle + Paragraphs ---- */
+.center {
+  padding-top: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 5vw, 80px);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 40%, #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 24px;
+  will-change: transform, opacity;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.divider {
+  width: 60%;
+  height: 1px;
+  background: var(--divider);
+  margin: 0 auto 28px;
+  transform-origin: left;
+  will-change: transform;
+}
+
+.subtitle {
+  font-family: "DM Sans", sans-serif;
+  font-size: var(--size-lg);
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+  will-change: transform, opacity;
+  transition: color 0.6s ease;
+}
+
+.paragraphs {
+  max-width: 600px;
+  text-align: left;
+}
+
+.paragraph {
+  font-size: var(--size-base);
+  color: var(--text-body);
+  line-height: 1.9;
+  margin-bottom: 24px;
+  will-change: transform, opacity;
+  transition: color 0.6s ease;
+}
+
+/* ---- RIGHT: Messages Widget ---- */
+.messagesWidget {
+  align-self: end;
+  margin-bottom: 60px;
+  width: 300px;
+  will-change: transform, opacity;
+}
+
+.mwHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mwDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--user-dot);
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+.mwHeader span {
+  font-size: 12px;
+  color: var(--online-text);
+  transition: color 0.6s ease;
+}
+
+.msgBubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  will-change: transform, opacity;
+}
+
+.msgAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.av1 { background: linear-gradient(135deg, #818cf8, #c084fc); }
+.av2 { background: linear-gradient(135deg, #60a5fa, #34d399); }
+.av3 { background: linear-gradient(135deg, #f472b6, #818cf8); }
+.av4 { background: linear-gradient(135deg, #34d399, #60a5fa); }
+.av5 { background: linear-gradient(135deg, #c084fc, #f472b6); }
+
+.msgText {
+  background: var(--widget-bg);
+  border: 1px solid var(--widget-border);
+  border-radius: 12px 12px 12px 4px;
+  padding: 10px 14px;
+  max-width: 220px;
+  font-size: 12px;
+  color: var(--widget-text);
+  transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+}
+
+.typingBubble .msgText {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typingDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--widget-text);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+/* Active Users */
+.activeUsers {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.auCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-primary);
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: #fff;
+  font-weight: 500;
+  will-change: transform, opacity;
+  transition: border-color 0.6s ease;
+}
+
+.auCircle:first-child {
+  margin-left: 0;
+}
+
+.auText {
+  font-size: 11px;
+  color: var(--active-user-text);
+  margin-left: 10px;
+  transition: color 0.6s ease;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .quoteCards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 100px;
+    justify-content: center;
+  }
+  .quoteCard {
+    max-width: 220px;
+  }
+  .quoteCard:nth-child(even) {
+    margin-left: 0;
+  }
+  .center {
+    padding-top: 40px;
+  }
+  .messagesWidget {
+    align-self: center;
+    margin: 40px auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 0 20px;
+  }
+  .quoteCards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 36px;
+  }
+  .messagesWidget {
+    width: 100%;
+  }
+}

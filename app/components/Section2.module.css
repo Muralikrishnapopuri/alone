@@ -1,0 +1,272 @@
+/* ============================================================
+   SECTION 2 — FINDING PEACE IN SOLITUDE
+   ============================================================ */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 80% 20%,
+    #0a0f1a 0%,
+    var(--bg-section2) 60%,
+    #020408 100%
+  );
+  padding: 100px 40px 120px;
+  transition: background 0.6s ease;
+}
+
+:global([data-theme="light"]) .section {
+  background: radial-gradient(
+    ellipse at 80% 20%,
+    var(--bg-secondary) 0%,
+    var(--bg-primary) 60%,
+    #e0dff0 100%
+  );
+}
+
+.glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: rgba(13, 148, 136, 0.08);
+  filter: blur(180px);
+  top: -200px;
+  right: -100px;
+  pointer-events: none;
+}
+
+:global([data-theme="light"]) .glow {
+  background: rgba(13, 148, 136, 0.06);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---- Title ---- */
+.title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 4.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #34d399 0%, #60a5fa 50%, #a78bfa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.subtitle {
+  font-family: "DM Sans", sans-serif;
+  font-size: var(--size-lg);
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin: 0 auto 60px;
+  transition: color 0.6s ease;
+}
+
+/* ---- Bento Grid ---- */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.bentoCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.6s ease,
+    box-shadow 0.3s ease;
+  will-change: transform, opacity;
+  cursor: default;
+}
+
+.bentoCard:hover {
+  border-color: rgba(52, 211, 153, 0.3);
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(52, 211, 153, 0.08);
+}
+
+.bentoCard:first-child {
+  border-color: rgba(52, 211, 153, 0.15);
+  box-shadow: 0 0 60px rgba(52, 211, 153, 0.05);
+}
+
+.bentoCard h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: var(--size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  transition: color 0.6s ease;
+}
+
+.bentoCard p {
+  font-size: var(--size-sm);
+  color: var(--text-muted);
+  line-height: 1.8;
+  transition: color 0.6s ease;
+}
+
+.bentoCard blockquote {
+  font-family: "Cormorant Garamond", serif;
+  font-size: var(--size-xl);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.5;
+  border-left: 3px solid var(--accent-teal);
+  padding-left: 20px;
+  transition: color 0.6s ease;
+}
+
+/* ---- Quote Timeline ---- */
+.timelineWrapper {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 80px;
+  align-items: flex-start;
+}
+
+.quoteTimeline {
+  position: relative;
+  flex: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.qtLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  border-left: 1px dashed var(--divider);
+  transform-origin: top;
+  will-change: transform;
+}
+
+.qtItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  will-change: transform, opacity;
+}
+
+.qtItem:nth-child(odd) {
+  justify-content: flex-start;
+  padding-right: 52%;
+  text-align: right;
+}
+
+.qtItem:nth-child(even) {
+  justify-content: flex-end;
+  padding-left: 52%;
+  text-align: left;
+}
+
+/* offset for the .qtLine being the first child */
+.qtItem:nth-child(2) { justify-content: flex-start; padding-right: 52%; text-align: right; padding-left: 0; }
+.qtItem:nth-child(3) { justify-content: flex-end; padding-left: 52%; text-align: left; padding-right: 0; }
+.qtItem:nth-child(4) { justify-content: flex-start; padding-right: 52%; text-align: right; padding-left: 0; }
+.qtItem:nth-child(5) { justify-content: flex-end; padding-left: 52%; text-align: left; padding-right: 0; }
+.qtItem:nth-child(6) { justify-content: flex-start; padding-right: 52%; text-align: right; padding-left: 0; }
+.qtItem:nth-child(7) { justify-content: flex-end; padding-left: 52%; text-align: left; padding-right: 0; }
+.qtItem:nth-child(8) { justify-content: flex-start; padding-right: 52%; text-align: right; padding-left: 0; }
+.qtItem:nth-child(9) { justify-content: flex-end; padding-left: 52%; text-align: left; padding-right: 0; }
+
+.qtDot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  box-shadow: 0 0 12px var(--timeline-dot-shadow);
+  z-index: 1;
+}
+
+.qtText {
+  font-family: "DM Sans", sans-serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--timeline-text);
+  line-height: 1.6;
+  transition: color 0.6s ease;
+}
+
+/* ---- Final Message ---- */
+.finalMessage {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+  font-size: 20px;
+  color: var(--final-msg);
+  line-height: 1.8;
+  will-change: transform, opacity, filter;
+  transition: color 0.6s ease;
+}
+
+.finalQuote {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  background: linear-gradient(135deg, #34d399 0%, #60a5fa 50%, #a78bfa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 20px 80px;
+  }
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+  .qtItem:nth-child(odd),
+  .qtItem:nth-child(even) {
+    padding-right: 55%;
+  }
+  .timelineWrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 30px;
+  }
+}
